@@ -8,11 +8,34 @@ export default function Chatbot() {
   const [messages, setMessages] = useState([{ role: "bot", text: "Halo! Ada yang bisa saya bantu terkait Nusa Indo Tech?" }]);
   const [isLoading, setIsLoading] = useState(false);
 
+  // 1. Ref untuk mendeteksi seluruh area chatbot (Tombol + Jendela Chat)
+  const chatbotRef = useRef<HTMLDivElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  // Session ID tetap (ID statis)
+  const [sessionId] = useState(() => `session-${Math.random().toString(36).substr(2, 9)}`);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
+
+  // 2. LOGIKA CLIK OUTSIDE: Menutup chatbot jika klik di luar area chatbotRef
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      // Jika chatbot terbuka DAN yang diklik bukan bagian dari chatbotRef
+      if (isOpen && chatbotRef.current && !chatbotRef.current.contains(event.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+
+    // Pasang listener klik ke seluruh halaman
+    document.addEventListener("mousedown", handleClickOutside);
+    
+    return () => {
+      // Bersihkan listener saat komponen dilepas (unmount)
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [isOpen]);
 
   useEffect(() => {
     scrollToBottom();
@@ -26,7 +49,6 @@ export default function Chatbot() {
     setInput("");
     setIsLoading(true);
 
-    // Membuat signal untuk membatalkan request jika terlalu lama (30 detik)
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 30000);
 
@@ -34,7 +56,10 @@ export default function Chatbot() {
       const response = await fetch("http://localhost:5678/webhook/chatbot", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: input }),
+        body: JSON.stringify({ 
+          message: input,
+          sessionId: sessionId 
+        }),
         signal: controller.signal,
       });
 
@@ -46,7 +71,7 @@ export default function Chatbot() {
       setMessages((prev) => [...prev, { role: "bot", text: data.response || "Maaf, saya sedang gangguan." }]);
     } catch (error: any) {
       if (error.name === "AbortError") {
-        setMessages((prev) => [...prev, { role: "bot", text: "Maaf, AI butuh waktu lebih lama untuk memproses daftar layanan. Silakan coba lagi sebentar lagi." }]);
+        setMessages((prev) => [...prev, { role: "bot", text: "Maaf, AI butuh waktu lebih lama. Silakan coba lagi." }]);
       } else {
         setMessages((prev) => [...prev, { role: "bot", text: "Gagal terhubung ke server." }]);
       }
@@ -56,7 +81,8 @@ export default function Chatbot() {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-[60]">
+    /* 3. Pasang ref={chatbotRef} di sini untuk memantau klik */
+    <div ref={chatbotRef} className="fixed bottom-6 right-6 z-[60]">
       <button 
         onClick={() => setIsOpen(!isOpen)}
         className="bg-yellow-500 hover:bg-yellow-600 text-white p-4 rounded-full shadow-lg transition-all"
@@ -71,7 +97,6 @@ export default function Chatbot() {
           <div className="h-96 overflow-y-auto p-4 space-y-4 bg-gray-50 flex flex-col">
             {messages.map((msg, i) => (
               <div key={i} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
-                {/* Font diperbesar ke text-base (16px) dan padding ditambah agar lega */}
                 <div className={`max-w-[85%] p-4 rounded-2xl text-base ${
                   msg.role === "user" ? "bg-yellow-500 text-white" : "bg-white border border-gray-200 text-gray-800"
                 }`}>

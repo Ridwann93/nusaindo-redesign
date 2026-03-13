@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
-import { X } from "lucide-react"; // Pastikan sudah install lucide-react
+import { X } from "lucide-react";
 
 const categories = ["Semua", "IS Management", "IS Development", "Multimedia"];
 
@@ -32,11 +32,11 @@ export default function Portfolio() {
         <section id="portfolio" className="py-24 bg-gray-50 scroll-mt-16">
             <div className="max-w-7xl mx-auto px-10">
                 <div className="text-center mb-16">
-                    <h2 className="text-5xl font-bold tracking-tighter mb-4 text-[#1d1d1f]">
+                    <h2 className="text-2xl md:text-5xl font-bold tracking-tighter mb-4 text-[#1d1d1f]">
                         PORTFOLIO
                     </h2>
                     <div className="w-12 h-1 bg-yellow-500 mx-auto rounded-full mb-6" />
-                    <p className="text-gray-500 text-lg">
+                    <p className="text-gray-500 text-md md:text-lg">
                         Berikut di bawah ini hasil dari proyek-proyek yang sudah kami kerjakan sebelumnya.
                     </p>
                 </div>
@@ -47,7 +47,7 @@ export default function Portfolio() {
                         <button
                             key={cat}
                             onClick={() => setActiveCategory(cat)}
-                            className={`px-8 py-3 rounded-md text-sm font-bold uppercase tracking-widest transition-all duration-300 ${
+                            className={`px-5 md:px-8 py-2 md:py-3 rounded-md text-[12px] md:text-sm font-bold uppercase tracking-widest transition-all duration-300 ${
                                 activeCategory === cat
                                     ? "bg-yellow-500 text-white shadow-lg"
                                     : "bg-gray-200 text-gray-600 hover:bg-gray-300"
@@ -75,7 +75,7 @@ export default function Portfolio() {
                                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
                             />
 
-                            {/* Overlay Hitam saat Hover */}
+                            {/* Overlay saat Hover */}
                             <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center p-6 text-center z-10">
                                 <span className="text-yellow-500 text-xs font-bold uppercase tracking-widest mb-2">
                                     {project.category}
@@ -90,15 +90,15 @@ export default function Portfolio() {
                 </div>
             </div>
 
-            {/* --- MODAL LIGHTBOX (VERSI BESAR) --- */}
+            {/*MODAL LIGHTBOX*/}
             {selectedImage && (
                 <div 
-                    className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-md p-4 animate-in fade-in duration-300"
+                    className="fixed inset-0 z-100 flex items-center justify-center bg-black/90 backdrop-blur-md p-4 animate-in fade-in duration-300"
                     onClick={() => setSelectedImage(null)}
                 >
                     {/* Tombol Close */}
                     <button 
-                        className="absolute top-8 right-8 text-white hover:text-yellow-500 transition-colors z-[110]"
+                        className="absolute top-8 right-8 text-white hover:text-yellow-500 transition-colors z-110"
                         onClick={() => setSelectedImage(null)}
                     >
                         <X size={40} />

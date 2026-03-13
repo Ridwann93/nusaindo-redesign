@@ -6,7 +6,6 @@ import Image from 'next/image';
 import { Menu, X } from 'lucide-react';
 
 export default function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const isManualScrolling = useRef(false);
@@ -14,7 +13,6 @@ export default function Navbar() {
   useEffect(() => {
     const sectionIds = ['home', 'consultant', 'products', 'portfolio', 'about', 'contact'];
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
       if (window.scrollY < 50 && !isManualScrolling.current) {
         setActiveSection('home');
       }
@@ -71,16 +69,12 @@ export default function Navbar() {
     <>
       {/* 1. NAVBAR UTAMA */}
       <nav className={`
-        fixed top-0 w-full z-[200] transition-all duration-500 flex items-center
-        ${isScrolled || isMenuOpen 
-          ? "bg-white/95 backdrop-blur-md py-4 border-b border-gray-100 shadow-sm" 
-          : "bg-transparent py-8 border-b border-transparent"}
-      `}>
+        fixed top-0 w-full z-200 transition-all duration-500 flex items-center bg-white/95 backdrop-blur-md py-4`}>
         
         <div className="flex items-center justify-between w-full px-6 md:px-10 relative">
           
-          {/* LOGO - Kita beri z-[210] agar selalu di atas overlay */}
-          <Link href="/" onClick={(e) => handleScrollClick(e, 'home')} className="z-[210] relative">
+          {/* LOGO */}
+          <Link href="/" onClick={(e) => handleScrollClick(e, 'home')} className="z-210 relative">
             <Image 
               src="/LogoNusa.png" 
               alt="Logo" 
@@ -109,9 +103,9 @@ export default function Navbar() {
             ))}
           </div>
 
-          {/* TOMBOL HAMBURGER / X - Kita beri z-[210] agar selalu di atas overlay */}
+          {/* TOMBOL HAMBURGER*/}
           <button 
-            className="md:hidden z-[210] relative p-2" 
+            className="md:hidden z-210 relative p-2" 
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             {isMenuOpen ? (
@@ -123,9 +117,9 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* 2. MENU MOBILE OVERLAY - Kita beri z-[150] agar di bawah logo & tombol X */}
+      {/* 2. MENU MOBILE OVERLAY*/}
       <div className={`
-        fixed inset-0 bg-white z-[150] flex flex-col items-center justify-center gap-8 
+        fixed inset-0 bg-white z-150 flex flex-col items-center justify-center gap-8 
         transition-all duration-500 ease-in-out md:hidden
         ${isMenuOpen 
           ? "opacity-100 translate-y-0 pointer-events-auto" 

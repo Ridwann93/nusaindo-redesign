@@ -45,11 +45,11 @@ export default function Products() {
         <section id="products" className="py-24 bg-white scroll-mt-20">
             <div className="max-w-7xl mx-auto px-10">
                 <div className="text-center mb-20">
-                    <h2 className="text-5xl font-bold tracking-tighter mb-4 text-[#1d1d1f]">
+                    <h2 className="text-2xl md:text-5xl font-bold tracking-tighter mb-4 text-[#1d1d1f]">
                         PRODUK KAMI
                     </h2>
                     <div className="w-12 h-1 bg-yellow-500 mx-auto rounded-full mb-6" />
-                    <p className="text-xl text-gray-500 max-w-2xl mx-auto">
+                    <p className="text-md md:text-xl text-gray-500 max-w-2xl mx-auto">
                         Kami siap membantu meningkatkan daya saing perusahaan Anda dengan menyediakan layanan jasa:
                     </p>
                 </div>
@@ -60,10 +60,10 @@ export default function Products() {
                             <div className="mb-6 p-6 rounded-full bg-gray-50 group-hover:bg-yellow-50 transition-colors duration-300">
                                 {item.icon}
                             </div>
-                            <h3 className="text-2xl font-bold mb-3 text-[#1d1d1f] group-hover:text-yellow-600 transition-colors">
+                            <h3 className="text-2xl md:text-3xl font-bold mb-3 text-[#1d1d1f] group-hover:text-yellow-600 transition-colors">
                                 {item.title}
                             </h3>
-                            <p className="text-gray-500 leading-relaxed">
+                            <p className=" text-gray-500 leading-relaxed">
                                 {item.desc}
                             </p>
                         </div>

@@ -9,16 +9,16 @@ import Products from './components/Products';
 import Portfolio from './components/Portfolio';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import Chatbot from "./components/Chatbot";
 
 export default function Home() {
 
-  // Fungsi navigasi manual agar tidak macet
   const handleLearnMore = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     const element = document.getElementById('consultant');
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
-      // Update hash secara manual tanpa mamicu perilaku lompat browser
+      // Update hash manual
       window.history.pushState(null, '', '#consultant');
     }
   };
@@ -41,7 +41,6 @@ export default function Home() {
         </div>
 
         <div className="relative z-10 px-10 md:px-20 w-full pt-20 select-none">
-          {/* Ganti bagian h1 di page.tsx */}
           <h1 className="text-black text-3xl sm:text-5xl md:text-8xl font-light leading-[1.2] md:leading-[1.1] tracking-tight">
             Modern <span className="italic font-serif text-yellow-500">IT Governance.</span> <br />
             Smart <span className="italic font-serif text-yellow-500">Investment.</span> <br className="hidden md:block" />
@@ -68,6 +67,7 @@ export default function Home() {
       <About />
       <Contact />
       <Footer />
+      <Chatbot />
     </main>
   );
 }
